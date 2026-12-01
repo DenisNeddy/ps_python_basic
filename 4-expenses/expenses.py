@@ -9,8 +9,8 @@ if not parts:
 
 if len(parts) == 4:
     if parts[0].isdigit() and parts[1] in RUB_WORDS and parts[2].isdigit() and parts[3] in KOP_WORDS and int(parts[2]) <= 99:
-        kop = "0" + parts[2] if int(parts[2]) < 10 else parts[2]
-        result = parts[0] + "." + kop + " ₽"
+        kop = int(parts[2])
+        result = f"{parts[0]}.{kop:02d} ₽"
     else:
         print("Некорректный формат суммы")
     print(result)
