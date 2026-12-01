@@ -1,11 +1,9 @@
-list_expenses = [13,46,56,43,34,58,99]
+data = input()
+data = [a for a in data.strip().lower().split() if a.isdigit()]
 
-total_sum = sum(list_expenses)
-max_expence = max(list_expenses)
-min_expence = min(list_expenses)
-average = round(total_sum / len(list_expenses), 2)
-
-result = min_expence, max_expence, total_sum
-
-print(result)
-print(average)
+if not data or len(data) > 1 and int(data[1]) > 100:
+    raise ValueError("Некорректный формат суммы")
+if len(data) > 1:
+    result = ".".join(data) + " ₽"
+else:
+    result = data[0] + " ₽"
