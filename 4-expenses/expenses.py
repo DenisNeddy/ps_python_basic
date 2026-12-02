@@ -38,7 +38,6 @@ while True:
     answer = input("Введите номер пункта: ")
     if answer not in ALLOWED:
         print("Нет такого пункта")
-        break
     if answer == '5':
         print("Выход из программы")
         break
