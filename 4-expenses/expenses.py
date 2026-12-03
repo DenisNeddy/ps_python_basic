@@ -27,10 +27,12 @@
 expenses = []
 def get_total(expenses):
     total = sum(expenses)
-    return f"Общая сумма затрат составляет: {round(total, 2)}₽"
+    return round(total, 2)
 
 def get_average(expenses):
-    return f"Средняя сумма трат, составляет: {round(sum(expenses) / len(expenses), 2)}"
+    if len(expenses) == 0:
+        return 0
+    return round(sum(expenses) / len(expenses), 2)
 
 def validate_expense(value):     
     part = value.strip().lower()   
@@ -41,19 +43,29 @@ def validate_expense(value):
 def add_expense(expenses, value):
     expenses.append(value)
 
-def show_expenses(expenses):
-    return expenses
-
-def delete_expense(expenses, index):
+def delete_expense(expenses, index = 0):
     if not index.isdigit():
-        print(f"ОШИБКА----Неверный формат ввода. Индекс должен быть числом от 0 до {len(expenses) - 1}----")
+        print(f"----ОШИБКА----Неверный формат ввода. Индекс должен быть числом от 0 до {len(expenses) - 1}----")
         return
     index = int(index)
-    if index > len(expenses):
-        print(f"ОШИБКА----Нет такого индекса. Максимальный индекс списка {len(expenses) - 1}----")
+    if index >= len(expenses):
+        print(f"----ОШИБКА----Нет такого индекса. Максимальный индекс списка {len(expenses) - 1}----")
+        print("-" * 10)
+        print("-" * 10)
         return
-    print(f"Элемент {expenses[index]} под индексом {index} удален")
+    print(f"----Элемент {expenses[index]} под индексом {index} удален----")
+    print("-" * 10)
+    print("-" * 10)
     expenses[:] = expenses[:index] + expenses[index + 1:]
+
+def print_report(expenses):
+    print("-" * 10)
+    print("-" * 10)
+    print(f"----Список трат: {", ".join(str(ex) for ex in expenses) if expenses else 'список пуст'}----")
+    print(f"----Общая сумма трат: {get_total(expenses)}₽----")
+    print(f"----Средняя стоимость трат: {get_average(expenses)}₽----")
+    print("-" * 10)
+    print("-" * 10)
 while True:
     ALLOWED = ('1','2','3','4','5')
     print("Добро пожаловать в меню")
@@ -62,20 +74,46 @@ while True:
     print("2 - Показать весь расход")
     print("3 - Показать сумму среднего расхода")
     print("4 - Удалить расход по номеру")
-    print("5 - Выход")
+    print("5 - Получить отчет по тратам")
+    print("6 - Выход")
     answer = input("Введите номер пункта: ")
     if answer not in ALLOWED:
-        print("ОШИБКА----Нет такого пункта----")
+        print("-" * 10)
+        print("-" * 10)
+        print("----ОШИБКА----Нет такого пункта----")
+        print("-" * 10)
+        print("-" * 10)
     if answer == '1':
         value = validate_expense(input("Введите сумму траты: "))
         add_expense(expenses, value)
+        print("-" * 10)
+        print("-" * 10)
     if answer == '2':
-        print(get_total(expenses))
+        print("-" * 10)
+        print("-" * 10)
+        print(f"----Общая сумма расхода, составляет: {get_total(expenses)} ₽----")
+        print("-" * 10)
+        print("-" * 10)
     if answer == '3':
-            print(get_average(expenses))
+        print("-" * 10)
+        print("-" * 10)
+        print(f"----Средняя стоимость траты, составляет: {get_average(expenses)} ₽----")
+        print("-" * 10)
+        print("-" * 10)
     if answer == '4':
+        if len(expenses) == 0:
+            print("-" * 10)
+            print("-" * 10)
+            print("----ОШИБКА----Список трат пуст. Нечего удалять----")
+            print("-" * 10)
+            print("-" * 10)
+            continue
         index = input(f"Введите число(Индекс должен быть от 0 до {len(expenses) - 1}): ")
         delete_expense(expenses, index)
+        print("-" * 10)
+        print("-" * 10)
     if answer == '5':
+        print_report(expenses)
+    if answer == '6':
         print("Выход из программы")
         break
