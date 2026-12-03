@@ -36,9 +36,11 @@ def get_average(expenses):
 
 def validate_expense(value):     
     part = value.strip().lower()   
-    if not part or not part.isdigit():
-        return 0.0   
-    return float(part)
+    try:
+        result = float(part)
+    except:
+        raise ValueError("----ОШИБКА----Не подходящее значение. Используйте числа для значений----") 
+    return result
    
 def add_expense(expenses, value):
     expenses.append(value)
@@ -61,13 +63,13 @@ def delete_expense(expenses, index = 0):
 def print_report(expenses):
     print("-" * 10)
     print("-" * 10)
-    print(f"----Список трат: {", ".join(str(ex) for ex in expenses) if expenses else 'список пуст'}----")
+    print(f"----Список трат: {', '.join(str(ex) for ex in expenses) if expenses else 'список пуст'}----")
     print(f"----Общая сумма трат: {get_total(expenses)}₽----")
     print(f"----Средняя стоимость трат: {get_average(expenses)}₽----")
     print("-" * 10)
     print("-" * 10)
 while True:
-    ALLOWED = ('1','2','3','4','5')
+    ALLOWED = ('1','2','3','4','5','6')
     print("Добро пожаловать в меню")
     print("Введите число от 1 до 5 чтобы выбрать нужный пункт")
     print("1 - Добавить рассходы введите")
@@ -83,8 +85,17 @@ while True:
         print("----ОШИБКА----Нет такого пункта----")
         print("-" * 10)
         print("-" * 10)
+        continue
     if answer == '1':
-        value = validate_expense(input("Введите сумму траты: "))
+        try:
+            value = validate_expense(input("Введите сумму траты: "))
+        except ValueError as e:
+            print("-" * 20)
+            print("-" * 20)
+            print(e)
+            print("-" * 20)
+            print("-" * 20)
+            continue
         add_expense(expenses, value)
         print("-" * 10)
         print("-" * 10)
