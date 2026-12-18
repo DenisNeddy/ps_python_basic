@@ -14,17 +14,19 @@ def main():
     }   
     if sys.argv[1] == "sort":
         if sys.argv[2] == "book":
-            mapped = list(map(lambda a: f"{a[0]} - {a[1]}", books.items()))
+            sorted_items = sorted(books.items(), key=lambda item: item[0])
+            mapped = list(map(lambda a: f"{a[0]} - {a[1]}", sorted_items))
         elif sys.argv[2] == "author":
-            mapped = list(map(lambda a: f"{a[1]} - {a[0]}", books.items()))
+            sorted_items = sorted(books.items(), key=lambda item: item[1])
+            mapped = list(map(lambda a: f"{a[1]} - {a[0]}", sorted_items))
         else:
             print("не верная команда")
             exit()
-        print(sorted(mapped))
+        print(mapped)
     if sys.argv[1] == "filter":
         
         filtered_books = list(filter(lambda b: b[1] == sys.argv[2], books.items()))
-        mapped = list(map(lambda b: f"{b[1]} - {b[0]}", filtered_books))
+        mapped = list(map(lambda b: f"{b[0]} - {b[1]}", filtered_books))
         print(mapped)
         
 
