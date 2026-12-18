@@ -11,24 +11,24 @@ def main():
         "Анна Каренина": "Л. Н. Толстой",
         "Семейное счастье": "Л. Н. Толстой",
         "Мёртвые души": "Н. В. Гоголь",
-    }   
+    }
+    if sys.argv[1] != "sort" or sys.argv[1] != "filter":
+        print("Запрос не корректный")
+        exit() 
     if sys.argv[1] == "sort":
         if sys.argv[2] == "book":
             sorted_items = sorted(books.items(), key=lambda item: item[0])
-            mapped = list(map(lambda a: f"{a[0]} - {a[1]}", sorted_items))
         elif sys.argv[2] == "author":
             sorted_items = sorted(books.items(), key=lambda item: item[1])
-            mapped = list(map(lambda a: f"{a[1]} - {a[0]}", sorted_items))
         else:
             print("не верная команда")
             exit()
-        print(mapped)
-    if sys.argv[1] == "filter":
+        print(list(map(lambda a: f"{a[0]} - {a[1]}", sorted_items)))
         
+    if sys.argv[1] == "filter":     
         filtered_books = list(filter(lambda b: b[1] == sys.argv[2], books.items()))
         mapped = list(map(lambda b: f"{b[0]} - {b[1]}", filtered_books))
         print(mapped)
-        
 
 
 if __name__ == "__main__":
