@@ -1,5 +1,5 @@
 
-
+import sys
 
 def main():
     books = {
@@ -12,8 +12,21 @@ def main():
         "Семейное счастье": "Л. Н. Толстой",
         "Мёртвые души": "Н. В. Гоголь",
     }   
-    print(list(books.keys()))
-    print(set(books.values()))
+    if sys.argv[1] == "sort":
+        if sys.argv[2] == "book":
+            mapped = list(map(lambda a: f"{a[0]} - {a[1]}", books.items()))
+        elif sys.argv[2] == "author":
+            mapped = list(map(lambda a: f"{a[1]} - {a[0]}", books.items()))
+        else:
+            print("не верная команда")
+            exit()
+        print(sorted(mapped))
+    if sys.argv[1] == "filter":
+        
+        filtered_books = list(filter(lambda b: b[1] == sys.argv[2], books.items()))
+        mapped = list(map(lambda b: f"{b[1]} - {b[0]}", filtered_books))
+        print(mapped)
+        
 
 
 if __name__ == "__main__":
