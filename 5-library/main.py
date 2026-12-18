@@ -12,9 +12,11 @@ def main():
         "Семейное счастье": "Л. Н. Толстой",
         "Мёртвые души": "Н. В. Гоголь",
     }
-    if sys.argv[1] != "sort" or sys.argv[1] != "filter":
-        print("Запрос не корректный")
-        exit() 
+    # if len(sys.argv) != 2:
+    #     exit()
+    # if sys.argv[1] not in ("sort", "filter"):
+    #     print("Запрос не корректный")
+    #     exit() 
     if sys.argv[1] == "sort":
         if sys.argv[2] == "book":
             sorted_items = sorted(books.items(), key=lambda item: item[0])
