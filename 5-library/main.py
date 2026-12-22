@@ -26,7 +26,7 @@ def main():
     }
 
     if sys.argv[1] != "sort" and sys.argv[1] != "filter":
-        raise WrongSortParamError("Не верная команда")
+        raise WrongCommandError("Не верная команда")
 
 
     if sys.argv[1] == "sort":
