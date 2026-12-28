@@ -1,4 +1,5 @@
 # бизнес логика закаов
+from typing import TypedDict, Optional
 
 STATUS = {
     "new": "new",
@@ -7,7 +8,7 @@ STATUS = {
     "cancelled": "cancelled"
 }
 
-from typing import TypedDict
+orders_list = []
 
 class Order(TypedDict):
     id: int
@@ -16,9 +17,9 @@ class Order(TypedDict):
     email: str
     status: str
     tags: set[str]
-    created_at: str
-    due: str
-    closed_at: str
+    created_at: Optional[str]
+    due: Optional[str]
+    closed_at: Optional[str]
 
 def create_order():
     pass
