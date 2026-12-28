@@ -24,7 +24,7 @@ class Order(TypedDict):
     closed_at: Optional[str]
 
 def create_order(title: str, amount: float, email: str, tags: Optional[set[str]] = None, due: Optional[str] = None) -> Order:
-    order_id = len(orders_list) + 1
+    order_id = max((o["id"] for o in orders_list), default=0) + 1
     created_at = datetime.now()
     order = Order()
     order["id"] = order_id
@@ -44,20 +44,31 @@ def list_orders() -> list[Order]:
         return copy_list
 
 def edit_order(order_id: int, **fields) -> Optional[Order]:
-    order = [order for order in orders_list if order["id"] == order_id][0]
-    if not fields:
-         return order
+    order = next((order for order in orders_list if order["id"] == order_id), None)
     if order is None:
-         return
-    
+         return None
+    fields.pop("id", None)
+    unknown = fields.keys() - order.keys()
+    if unknown:
+         raise ValueError(f"Неизвестные поля: {', '.join(sorted(unknown))}")
+    if "status" in fields and fields["status"] not in STATUS:
+         raise ValueError (
+            f"Недопустимый статус: {fields['status']}. Допустимые: {', '.join(STATUS)}"
+        )
+    order.update(fields)
 
-    for field in fields.items():
-         if field[0] in order:
-            if field[0] != "id":
-                order[field[0]] = field[1]
+    if "status" in fields:
+        if order["status"] in (STATUS["done"], STATUS["cancelled"]):
+            order["closed_at"] = datetime.now().isoformat()
+        else:
+             order["closed_at"] = None
     return order
 
 
-def remove_order(order_id: int):
-    return [order for order in orders_list if order["id"] != order_id]
+def remove_order(order_id: int) -> bool:
+    for i, order in enumerate(orders_list):
+         if order["id"] == order_id:
+              del orders_list[i]
+              return True
+    return False 
 
