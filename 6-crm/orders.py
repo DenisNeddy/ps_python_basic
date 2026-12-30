@@ -3,6 +3,17 @@ from typing import TypedDict, Optional
 from datetime import datetime
 from storage import save, load, STORAGE_PATH
 
+class Order(TypedDict):
+    id: int
+    title: str
+    amount: float
+    email: str
+    status: str
+    tags: set[str]
+    created_at: Optional[str]
+    due: Optional[str]
+    closed_at: Optional[str]
+
 STATUS = {
     "new": "new",
     "in_progress": "in_progress",
@@ -25,16 +36,7 @@ def _restore_order(raw: dict) -> Order:
 orders_list: list[Order] = [_restore_order(o) for o in load(STORAGE_PATH)]
 
 
-class Order(TypedDict):
-    id: int
-    title: str
-    amount: float
-    email: str
-    status: str
-    tags: set[str]
-    created_at: Optional[str]
-    due: Optional[str]
-    closed_at: Optional[str]
+
 
 def create_order(title: str, amount: float, email: str, tags: Optional[set[str]] = None, due: Optional[str] = None) -> Order:
     order_id = max((o["id"] for o in orders_list), default=0) + 1
