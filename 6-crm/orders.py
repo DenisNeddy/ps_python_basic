@@ -1,7 +1,7 @@
 # бизнес логика закаов
 from typing import TypedDict, Optional
 from datetime import datetime
-from storage import save, load
+from storage import save, load, STORAGE_PATH
 
 STATUS = {
     "new": "new",
@@ -10,7 +10,19 @@ STATUS = {
     "cancelled": "cancelled"
 }
 
-orders_list = []
+def _normalize_tags(tags) -> set[str]:
+    if tags is None:
+        return set()
+    if isinstance(tags, str):
+        tags = [tags]
+    return {t.strip() for t in tags if isinstance(t,str) and t.strip()}
+
+
+def _restore_order(raw: dict) -> Order:
+    raw['tags'] = _normalize_tags(raw.get('tags'))
+    return raw
+
+orders_list: list[Order] = [_restore_order(o) for o in load(STORAGE_PATH)]
 
 
 class Order(TypedDict):
@@ -34,7 +46,7 @@ def create_order(title: str, amount: float, email: str, tags: Optional[set[str]]
     order["email"] = email
     order["status"] = STATUS["new"]
     order["created_at"] = created_at
-    order["tags"] = tags
+    order["tags"] = _normalize_tags(tags)
     order["due"] = due
     order["closed_at"] = None
     orders_list.append(order)
@@ -42,8 +54,8 @@ def create_order(title: str, amount: float, email: str, tags: Optional[set[str]]
     return order
 
 def list_orders() -> list[Order]:
-        copy_list = load("storage.json")
-        return copy_list
+        
+        return list(orders_list[:])
 
 def edit_order(order_id: int, **fields) -> Optional[Order]:
     order = next((order for order in orders_list if order["id"] == order_id), None)
@@ -57,6 +69,8 @@ def edit_order(order_id: int, **fields) -> Optional[Order]:
          raise ValueError (
             f"Недопустимый статус: {fields['status']}. Допустимые: {', '.join(STATUS)}"
         )
+    if 'tags' in fields:
+        fields['tags'] = _normalize_tags(fields['tags'])
     order.update(fields)
 
     if "status" in fields:
