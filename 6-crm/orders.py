@@ -1,6 +1,7 @@
 # бизнес логика закаов
 from typing import TypedDict, Optional
 from datetime import datetime
+from storage import save, load
 
 STATUS = {
     "new": "new",
@@ -25,7 +26,7 @@ class Order(TypedDict):
 
 def create_order(title: str, amount: float, email: str, tags: Optional[set[str]] = None, due: Optional[str] = None) -> Order:
     order_id = max((o["id"] for o in orders_list), default=0) + 1
-    created_at = datetime.now()
+    created_at = datetime.now().isoformat()
     order = Order()
     order["id"] = order_id
     order["title"] = title
@@ -37,10 +38,11 @@ def create_order(title: str, amount: float, email: str, tags: Optional[set[str]]
     order["due"] = due
     order["closed_at"] = None
     orders_list.append(order)
+    save(orders_list)
     return order
 
 def list_orders() -> list[Order]:
-        copy_list = orders_list[:]
+        copy_list = load("storage.json")
         return copy_list
 
 def edit_order(order_id: int, **fields) -> Optional[Order]:
@@ -62,6 +64,7 @@ def edit_order(order_id: int, **fields) -> Optional[Order]:
             order["closed_at"] = datetime.now().isoformat()
         else:
              order["closed_at"] = None
+    save(orders_list)
     return order
 
 
@@ -69,6 +72,7 @@ def remove_order(order_id: int) -> bool:
     for i, order in enumerate(orders_list):
          if order["id"] == order_id:
               del orders_list[i]
+              save(orders_list)
               return True
     return False 
 
